@@ -33,10 +33,9 @@ fi
 
 
 # Set dest to an absolute path so it is not relative to source.
-# Will be needed when using source array, where source changes
 DEST=$(realpath "$DEST")
 
-# makes the destination directory if it does not exist
+# Makes the destination directory if it does not exist
 if (! mkdir -p "$DEST"); then
     echo "Destination directory could not be created: $DEST"
     exit 1

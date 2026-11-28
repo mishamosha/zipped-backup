@@ -20,7 +20,7 @@ MVP: complete
 - [x] Add arguments to script
 - [x] v1.0: Confirm MVP
 
-Additional features::
+Additional features:
 - [x] Add config file
 - [ ] Ability to select multiple folders
 

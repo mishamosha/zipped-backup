@@ -1,7 +1,7 @@
 #!/bin/bash
 
-SOURCE="/mnt/c/Users/others/my files"
-DEST="/mnt/c/Users/others/backups"
+SOURCE="source-filepath"
+DEST="destination-filepath"
 
 ## Optional arguments -----
 

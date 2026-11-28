@@ -19,14 +19,28 @@ if [ $# -gt 0 ]; then
     fi
 fi
 
+# Add source to the source array if source is not empty.
+# May result in duplicate entries
+if [ -n "$SOURCE" ]; then
+    SOURCE_ARRAY+=("$SOURCE")
+fi
+
 # if source file does not exist, echo and exit
 if [[ ! -d "$SOURCE" && ! -f "$SOURCE" ]]; then
     echo "Source directory does not exist: $SOURCE"
     exit 1
 fi
 
-# Makes the destination directory if it does not exist
-mkdir -p "$DEST"
+
+# Set dest to an absolute path so it is not relative to source.
+# Will be needed when using source array, where source changes
+DEST=$(realpath "$DEST")
+
+# makes the destination directory if it does not exist
+if (! mkdir -p "$DEST"); then
+    echo "Destination directory could not be created: $DEST"
+    exit 1
+fi
 
 
 ## Backup process -----

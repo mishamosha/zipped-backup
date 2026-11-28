@@ -48,15 +48,26 @@ fi
 DATE=$(date +"%Y-%m-%d_%H-%M-%S")
 BACKUP_FILE="$DEST/backup_$DATE.zip"
 
-SOURCE_PARENT=$(dirname -- "$SOURCE")
-SOURCE_NAME=$(basename -- "$SOURCE")
+# Adds a zipped backup of each source file to the destination directory:
+# - Travels to the parent directory of each source first, 
+#   so the source folder itself is included in the zip.
+# - Skips over invalid sources.
 
-# Adds a zipped backup of the source directory to the destination directory.
-# Travels to the parent directory of the source first, 
-# so the source folder itself is included in the zip
-if (cd "$SOURCE_PARENT" && zip -r "$BACKUP_FILE" "$SOURCE_NAME"); then
-    echo "Backup created successfully: $BACKUP_FILE"
-else
-    echo "Backup failed"
-    exit 1
-fi
+for SOURCE in "${SOURCE_ARRAY[@]}"; do
+    SOURCE=$(realpath "$SOURCE")
+
+    if [[ ! -d "$SOURCE" && ! -f "$SOURCE" ]]; then
+        echo "Source file/directory does not exist: $SOURCE"
+        continue
+    fi
+
+    SOURCE_PARENT=$(dirname -- "$SOURCE")
+    SOURCE_NAME=$(basename -- "$SOURCE")
+
+    if ! (cd "$SOURCE_PARENT" && zip -r "$BACKUP_FILE" "$SOURCE_NAME"); then
+        echo "Backup failed for source: $SOURCE"
+        continue
+    fi
+done
+
+echo "Backup complete: $BACKUP_FILE"

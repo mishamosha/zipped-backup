@@ -19,8 +19,9 @@ if [ $# -gt 0 ]; then
     fi
 fi
 
-# Replace the source array with single source, if provided
-if [ $# -gt 0 ]; then
+# Replace the source array with single source if provided,
+# or with default source if array is empty
+if [[ $# -gt 0 || ${#SOURCE_ARRAY[@]} -eq 0 ]]; then
     SOURCE_ARRAY=("$SOURCE")
 fi
 

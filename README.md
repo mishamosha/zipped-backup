@@ -6,7 +6,7 @@ Like many before me, I have fallen to hubris: lost many files after a sudden dev
 
 ## How it Works
 
-![MVP system diagram](images/backup-diagram-mvp.png)
+![MVP system diagram](images/backup-diagram.png)
 Once activated, whether manually or scheduled, the main script will read the config file to determine the source (files to be backed up) and destination (where the zipped folder will be placed). It then compresses the source files with ZIP and adds the created file to the destination folder. If the destination folder does not exist, it will be created.
 
 Currently only backs up a single directory.
@@ -14,12 +14,15 @@ Currently only backs up a single directory.
 ## Roadmap
 ![Eisenhower matrix for this project](images/backup-eisenhower.png)
 
+MVP: complete
 - [x] Initial repo
 - [x] Add bash script
 - [x] Add arguments to script
 - [x] v1.0: Confirm MVP
-- [ ] Add config file
-- [ ] Feature scheduling: v2+
+
+Additional features::
+- [x] Add config file
+- [ ] Ability to select multiple folders
 
 ## Tech Stack
 Language: **Bash**
@@ -47,7 +50,7 @@ To make the script runnable, navigate to the folder you downloaded it to and use
 
 
 ### Setting the default source + destination
-In **backup.sh**, edit these lines (lines 3 & 4):  
+In **backup.conf**, edit the lines:  
      **SOURCE="source-filepath"**  
     **DEST="destination-filepath"**  
 to instead use the WSL file paths of your source and destination folders. Keep the quotes.

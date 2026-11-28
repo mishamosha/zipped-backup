@@ -19,16 +19,9 @@ if [ $# -gt 0 ]; then
     fi
 fi
 
-# Add source to the source array if source is not empty.
-# May result in duplicate entries
-if [ -n "$SOURCE" ]; then
-    SOURCE_ARRAY+=("$SOURCE")
-fi
-
-# if source file does not exist, echo and exit
-if [[ ! -d "$SOURCE" && ! -f "$SOURCE" ]]; then
-    echo "Source directory does not exist: $SOURCE"
-    exit 1
+# Replace the source array with single source, if provided
+if [ $# -gt 0 ]; then
+    SOURCE_ARRAY=("$SOURCE")
 fi
 
 

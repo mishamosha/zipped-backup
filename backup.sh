@@ -1,7 +1,6 @@
 #!/bin/bash
 
-SOURCE="source-filepath"
-DEST="destination-filepath"
+source ./backup.conf
 
 ## Optional arguments -----
 

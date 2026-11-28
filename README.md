@@ -2,14 +2,14 @@
 **A script that creates a zipped backup of the specified file or folder.**
 
 ## The Problem
-Like many before me, I have fallen to hubris: lost many files after a sudden device failure. I'd made backups for individual programs/folders, but found it too arduous to copy them all to my USB. Therefore, I am simplifying the process by creating a script that moves my files to a pre-zipped folder for me.
+Like many before me, I have fallen to hubris: lost many files after a sudden device failure. I'd made backups for individual programs/folders, but found it too arduous to copy them all to my USB. This script intends tp simplify the backup process by copying these files to a pre-zipped folder.
 
 ## How it Works
 
 ![MVP system diagram](images/backup-diagram.png)
 Once activated, whether manually or scheduled, the main script will read the config file to determine the source (files to be backed up) and destination (where the zipped folder will be placed). It then compresses the source files with ZIP and adds the created file to the destination folder. If the destination folder does not exist, it will be created.
 
-Currently only backs up a single directory.
+Currently only backs up a single file or folder.
 
 ## Roadmap
 ![Eisenhower matrix for this project](images/backup-eisenhower.png)
@@ -51,7 +51,7 @@ To make the script runnable, navigate to the folder you downloaded it to and use
 
 ### Setting the default source + destination
 In **backup.conf**, edit the lines:  
-     **SOURCE="source-filepath"**  
+    **SOURCE="source-filepath"**  
     **DEST="destination-filepath"**  
 to instead use the WSL file paths of your source and destination folders. Keep the quotes.
 
@@ -64,4 +64,4 @@ After setup, run the script with
 
     $ ./backup.sh [source filepath] [destination filepath]
 
-Both arguments are optional. If only one is supplied, it is assumed to be the source filepath. If none are supplied, the script will use default values.
+Both arguments are optional. If only one is supplied, it is assumed to be the source filepath. If none are supplied, the script will use the default values defined in **backup.conf**.

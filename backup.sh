@@ -25,8 +25,15 @@ if [[ ! -d "$SOURCE" && ! -f "$SOURCE" ]]; then
     exit 1
 fi
 
+
+# Set dest to an absolute path so it is not relative to source.
+DEST=$(realpath "$DEST")
+
 # Makes the destination directory if it does not exist
-mkdir -p "$DEST"
+if (! mkdir -p "$DEST"); then
+    echo "Destination directory could not be created: $DEST"
+    exit 1
+fi
 
 
 ## Backup process -----

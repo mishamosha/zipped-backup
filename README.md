@@ -2,7 +2,7 @@
 **A script that creates a zipped backup of the specified file or folder.**
 
 ## The Problem
-Like many before me, I have fallen to hubris: lost many files after a sudden device failure. I found it too tedious to copy each individually backed-up file to a USB, as many important files are stored in various locations, and transfer oftten necessitates previous backups to be overwritten for each file. This script intends to simplify the backup process by copying these files to a pre-zipped folder for ease of transfer.
+Like many before me, I have fallen to hubris: lost many files after a sudden device failure. I found it too tedious to copy each individually backed-up file to a USB, as many important files are stored in various locations, and transfer often necessitates previous backups to be overwritten for each file. This script intends to simplify the backup process by copying these files to a pre-zipped folder for ease of transfer.
 
 ## How it Works
 
@@ -25,6 +25,7 @@ v2.0: Multiple Source Files
 - [x] Choose between multi- and single-file backup:
   - [x] Add default multi-file array to config file
   - [x] Select multi- or single-file backup by arguments and default values
+- [x] Comment cleanup
 
 Possible future features:
 - [ ] Windows filepath compatibility
@@ -36,11 +37,10 @@ Possible future features:
 
 
 ## Tech Stack
-Language: **Bash**
-Output type: **ZIP file**
-Utilities/Commands: 
+Language: **Bash**  
+Output type: **ZIP file**  
+Utilities/Commands:  
 - **zip**: file compression algorithm
-- **cron**: sets the script to run on a schedule.
 - **chmod**: modifies permissions, to allow the script to execute  
 
 This project is intended to run in WSL.
@@ -62,8 +62,8 @@ To make the script runnable, navigate to the folder you downloaded it to and use
 
 ### Setting the default source + destination
 In **backup.conf**, edit the lines:  
-    **SOURCE="source-filepath"**  
-    **DEST="destination-filepath"**  
+    **SOURCE="/path/to/source"**  
+    **DEST="/path/to/destination"**  
 to instead use the WSL file paths of your source and destination files/folders. Keep the quotes.
 
 Example:  
@@ -72,11 +72,11 @@ Example:
 
 #### **Multiple default files**
 In **backup.conf**, edit the line:  
-    **SOURCE_ARRAY=()**
+**SOURCE_ARRAY=()**  
 to contain the WSL file paths of each source you wish to back up. (Duplicate sources will re-zip, but will not appear multiple times in the resulting folder.)
 
 The format for the array is as follows:  
-    **SOURCE_ARRAY=( "/file/path/1" "/file/path/2" "/file/path/file3.txt" )**
+    **SOURCE_ARRAY=( "/path/to/source1" "/path/to/source2" )**
 
 If SOURCE_ARRAY is not empty, running the script with no arguments will back up all sources from it by default, rather than from SOURCE.
 
@@ -86,8 +86,8 @@ After setup, run the script with
 
     $ ./backup.sh [source filepath] [destination filepath]
 
-Both arguments are optional.
-If only one is supplied, it is assumed to be the source filepath, and the destination will be set to the default DEST in **backup.conf**.
+Both arguments are optional.  
+If only one is supplied, it is assumed to be the source filepath, and the destination will be set to the default DEST in **backup.conf**.  
 If none are supplied, the script will use the default values defined in **backup.conf**:
 - If SOURCE_ARRAY is not empty, all listed sources in it will be added to the backup.
 - If SOURCE_ARRAY is empty, only the default SOURCE will be backed up.

@@ -2,7 +2,7 @@
 **A script that creates a zipped backup of the specified file or folder.**
 
 ## The Problem
-Like many before me, I have fallen to hubris: lost many files after a sudden device failure. I'd made backups for individual programs/folders, but found it too arduous to copy them all to my USB. This script intends to simplify the backup process by copying these files to a pre-zipped folder.
+Like many before me, I have fallen to hubris: lost many files after a sudden device failure. I found it too tedious to copy each individually backed-up file to a USB, as many important files are stored in various locations, and transfer oftten necessitates previous backups to be overwritten for each file. This script intends to simplify the backup process by copying these files to a pre-zipped folder for ease of transfer.
 
 ## How it Works
 
@@ -13,16 +13,27 @@ Once activated, whether manually or scheduled, the main script will read the con
 ## Roadmap
 ![Eisenhower matrix for this project](images/backup-eisenhower.png)
 
-MVP: complete
+v1.0: MVP
 - [x] Initial repo
 - [x] Add bash script
 - [x] Add arguments to script
-- [x] v1.0: Confirm MVP
+- [x] Confirm MVP
 
-Additional features:
-- [x] Add config file
-- [x] v2.0: Ability to select multiple folders
+v2.0: Multiple Source Files
+-  [x] Add config file
+- [x] Ability to back up multiple files at once
+- [x] Choose between multi- and single-file backup:
+  - [x] Add default multi-file array to config file
+  - [x] Select multi- or single-file backup by arguments and default values
+
+Possible future features:
 - [ ] Windows filepath compatibility
+- [ ] Automatic scheduler
+- [ ] Further control via arguments
+  - [ ] Scheduled backup frequency customization
+  - [ ] Set default config values
+  - [ ] Add paths to source array
+
 
 ## Tech Stack
 Language: **Bash**

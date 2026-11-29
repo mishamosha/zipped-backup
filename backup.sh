@@ -2,16 +2,16 @@
 
 source ./backup.conf
 
-## Optional arguments -----
+## Optional Arguments -----
 
-# check for valid number of arguments
+# Check for valid number of arguments
 if [ $# -gt 2 ]; then
     echo "Incorrect number of arguments"
     echo "Usage: ./backup.sh [source] [destination]"
     exit 1
 fi
 
-# set source and destination from supplied arguments
+# Set source and destination from supplied arguments
 if [ $# -gt 0 ]; then
     SOURCE="$1"
     if [ $# -gt 1 ]; then
@@ -27,21 +27,21 @@ fi
 
 
 # Set dest to an absolute path so it is not relative to source.
-DEST=$(realpath "$DEST")
+ABS_DEST=$(realpath "$DEST")
 
-# Makes the destination directory if it does not exist
-if (! mkdir -p "$DEST"); then
-    echo "Destination directory could not be created: $DEST"
+# Make the destination directory if it does not exist
+if (! mkdir -p "$ABS_DEST"); then
+    echo "Destination directory could not be created: $DEST" >&2
     exit 1
 fi
 
 
-## Backup process -----
+## Backup Process -----
 
 DATE=$(date +"%Y-%m-%d_%H-%M-%S")
-BACKUP_FILE="$DEST/backup_$DATE.zip"
+BACKUP_FILE="$ABS_DEST/backup_$DATE.zip"
 
-# Adds a zipped backup of each source file to the destination directory:
+# Add a zipped backup of each source file to the destination directory:
 # - Travels to the parent directory of each source first, 
 #   so the source folder itself is included in the zip.
 # - Skips over invalid sources.
@@ -49,16 +49,21 @@ BACKUP_FILE="$DEST/backup_$DATE.zip"
 for SOURCE in "${SOURCE_ARRAY[@]}"; do
     SOURCE=$(realpath "$SOURCE")
 
+    # Check if the source exists
     if [[ ! -d "$SOURCE" && ! -f "$SOURCE" ]]; then
-        echo "Source file/directory does not exist: $SOURCE"
+        echo "Source file/directory does not exist: $SOURCE" >&2
+        echo "Backup skipped for invalid source file/directory" >&2
         continue
     fi
 
     SOURCE_PARENT=$(dirname -- "$SOURCE")
     SOURCE_NAME=$(basename -- "$SOURCE")
 
+    # Perform backup with zip
+    # - Each source zips to the same destination zip file
     if ! (cd "$SOURCE_PARENT" && zip -r "$BACKUP_FILE" "$SOURCE_NAME"); then
-        echo "Backup failed for source: $SOURCE"
+        echo "Backup failed for source: $SOURCE" >&2
+        echo "Backup skipped for invalid source file/directory" >&2
         continue
     fi
 done

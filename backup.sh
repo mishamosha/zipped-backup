@@ -4,7 +4,6 @@ source ./backup.conf
 
 ## Optional Arguments -----
 
-# Check for valid number of arguments
 if [ $# -gt 2 ]; then
     echo "Incorrect number of arguments"
     echo "Usage: ./backup.sh [source] [destination]"
@@ -12,8 +11,7 @@ if [ $# -gt 2 ]; then
 fi
 
 # Set source and destination from arguments, if applicable
-# Note: assumes 1st arg is always the source; currently no way
-# to specify only the dest
+# Note: assumes 1st arg is always the source; currently no way to specify only the dest
 if [ $# -gt 0 ]; then
     SOURCE="$1"
     if [ $# -gt 1 ]; then
@@ -24,8 +22,7 @@ fi
 # Replace the source array with single source if provided,
 # else with default source IF array is empty
 # Note: this means that, when no arguments are supplied,
-# a non-empty SOURCE_ARRAY always holds precedence over
-# the default SOURCE, as opposed to the other way around.
+# a non-empty SOURCE_ARRAY always holds precedence over the default SOURCE
 if [[ $# -gt 0 || ${#SOURCE_ARRAY[@]} -eq 0 ]]; then
     SOURCE_ARRAY=("$SOURCE")
 fi
@@ -37,9 +34,7 @@ ABS_DEST=$(realpath "$DEST")
 
 # Make the destination directory if it does not exist,
 # including any nested directories needed to reach it (-p)
-# - More convenient, but can need annoying cleanup
-#   if wrong filepath given. May be changed
-# Note: error msg uses intended DEST, since ABS_DEST is blank when DEST is invalid
+# - More convenient, but can need annoying cleanup if wrong filepath given. May be changed
 if (! mkdir -p "$ABS_DEST"); then
     echo "Destination directory could not be created: $DEST" >&2
     exit 1

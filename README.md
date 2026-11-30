@@ -91,3 +91,21 @@ If only one is supplied, it is assumed to be the source filepath, and the destin
 If none are supplied, the script will use the default values defined in **backup.conf**:
 - If SOURCE_ARRAY is not empty, all listed sources in it will be added to the backup.
 - If SOURCE_ARRAY is empty, only the default SOURCE will be backed up.
+
+
+### Demo
+#### Epic awesome video demo: 
+https://youtu.be/6UuU6Hc3Zt4
+
+#### Example output of usage:
+Expected terminal output from default usage with defined array:
+![](images/example1.png)
+
+With single and double arguments:
+![](images/example2.png)
+
+Result in backups file after all 3:
+![](images/example3.png)
+
+Contents of zip file:
+![](images/example4.png)
